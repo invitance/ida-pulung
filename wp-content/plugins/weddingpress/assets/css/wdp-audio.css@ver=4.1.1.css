@@ -32,7 +32,8 @@
     box-sizing: content-box;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 10; /* Harus di atas .elementor-icon yang position:relative */
+    z-index: 10;
+    /* Harus di atas .elementor-icon yang position:relative */
     /* padding & background-color set by Elementor selectors */
 }
 
@@ -106,7 +107,8 @@
     transform: translate(-50%, -50%);
     border-radius: 50%;
     pointer-events: none;
-    z-index: 4; /* Di atas icon agar gelombang tampak keluar dari sekitar icon */
+    z-index: 4;
+    /* Di atas icon agar gelombang tampak keluar dari sekitar icon */
     opacity: 0;
 }
 
@@ -120,6 +122,7 @@
         height: 40px;
         opacity: 0.6;
     }
+
     100% {
         width: var(--wave-max, 200px);
         height: var(--wave-max, 200px);
@@ -127,11 +130,21 @@
     }
 }
 
-.wdp-audio-wrapper .wdp-audio-wave { display: none; }
-.wdp-show-wave-yes .wdp-audio-wrapper .wdp-audio-wave { display: block; }
+.wdp-audio-wrapper .wdp-audio-wave {
+    display: none;
+}
 
-.wdp-audio-wrapper .wdp-audio-ring-area { display: none; }
-.wdp-show-ring-yes .wdp-audio-wrapper .wdp-audio-ring-area { display: block; }
+.wdp-show-wave-yes .wdp-audio-wrapper .wdp-audio-wave {
+    display: block;
+}
+
+.wdp-audio-wrapper .wdp-audio-ring-area {
+    display: none;
+}
+
+.wdp-show-ring-yes .wdp-audio-wrapper .wdp-audio-ring-area {
+    display: block;
+}
 
 /* ────────────────────────────────────
    ICON ANIMATIONS
@@ -139,13 +152,23 @@
 
 /* Spin */
 @keyframes wdp-anim-spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @keyframes wdp-anim-spin-reverse {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
 }
 
 .wdp-anim-effect-spin .wdp-audio-wrapper.is-playing .elementor-icon {
@@ -158,14 +181,29 @@
 
 /* Pulse */
 @keyframes wdp-anim-pulse {
-    0% { transform: scale(1) }
-    50% { transform: scale(1.3) }
-    100% { transform: scale(1) }
+    0% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.3)
+    }
+
+    100% {
+        transform: scale(1)
+    }
 }
 
 @keyframes wdp-anim-pulse-cont {
-    0%, 100% { transform: scale(1) }
-    50% { transform: scale(1.15) }
+
+    0%,
+    100% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.15)
+    }
 }
 
 .wdp-anim-effect-pulse .wdp-audio-wrapper.is-playing .elementor-icon {
@@ -178,15 +216,35 @@
 
 /* Bounce */
 @keyframes wdp-anim-bounce {
-    0%, 100% { transform: translateY(0) }
-    25% { transform: translateY(-8px) }
-    50% { transform: translateY(0) }
-    75% { transform: translateY(-4px) }
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    25% {
+        transform: translateY(-8px)
+    }
+
+    50% {
+        transform: translateY(0)
+    }
+
+    75% {
+        transform: translateY(-4px)
+    }
 }
 
 @keyframes wdp-anim-bounce-cont {
-    0%, 100% { transform: translateY(0) }
-    50% { transform: translateY(-6px) }
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-6px)
+    }
 }
 
 .wdp-anim-effect-bounce .wdp-audio-wrapper.is-playing .elementor-icon {
@@ -199,15 +257,42 @@
 
 /* Shake */
 @keyframes wdp-anim-shake {
-    0%, 100% { transform: translateX(0) }
-    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px) }
-    20%, 40%, 60%, 80% { transform: translateX(4px) }
+
+    0%,
+    100% {
+        transform: translateX(0)
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-4px)
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(4px)
+    }
 }
 
 @keyframes wdp-anim-shake-cont {
-    0%, 100% { transform: rotate(0deg) }
-    25% { transform: rotate(-5deg) }
-    75% { transform: rotate(5deg) }
+
+    0%,
+    100% {
+        transform: rotate(0deg)
+    }
+
+    25% {
+        transform: rotate(-5deg)
+    }
+
+    75% {
+        transform: rotate(5deg)
+    }
 }
 
 .wdp-anim-effect-shake .wdp-audio-wrapper.is-playing .elementor-icon {
@@ -220,8 +305,13 @@
 
 /* Flip */
 @keyframes wdp-anim-flip {
-    0% { transform: perspective(400px) rotateY(0) }
-    100% { transform: perspective(400px) rotateY(360deg) }
+    0% {
+        transform: perspective(400px) rotateY(0)
+    }
+
+    100% {
+        transform: perspective(400px) rotateY(360deg)
+    }
 }
 
 .wdp-anim-effect-flip .wdp-audio-wrapper.is-playing .elementor-icon {
@@ -234,14 +324,29 @@
 
 /* Grow */
 @keyframes wdp-anim-grow {
-    0% { transform: scale(1) }
-    50% { transform: scale(1.4) }
-    100% { transform: scale(1) }
+    0% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.4)
+    }
+
+    100% {
+        transform: scale(1)
+    }
 }
 
 @keyframes wdp-anim-grow-cont {
-    0%, 100% { transform: scale(1) }
-    50% { transform: scale(1.1) }
+
+    0%,
+    100% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.1)
+    }
 }
 
 .wdp-anim-effect-grow .wdp-audio-wrapper.is-playing .elementor-icon {
@@ -289,4 +394,52 @@
 .wdp-audio-pause-icon {
     position: relative;
     z-index: 3;
+}
+
+
+/* =====================================
+   POSISI TOMBOL MUSIK DI POJOK KANAN
+   ===================================== */
+
+.elementor-element-95d625e {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 90px !important;
+    right: 20px !important;
+    left: auto !important;
+    z-index: 99999 !important;
+}
+
+/* Posisi tombol musik */
+.elementor-element-95d625e .wdp-audio-wrapper {
+    position: relative;
+}
+
+/* =====================================
+   POSISI TOMBOL AUTO SCROLL
+   ===================================== */
+
+#apeiron-autoscroll-78f0588 {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: 99998 !important;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+   ===================================== */
+
+@media (max-width: 767px) {
+    .elementor-element-95d625e {
+        bottom: 85px !important;
+        right: 15px !important;
+    }
+
+    #apeiron-autoscroll-78f0588 {
+        bottom: 15px !important;
+        right: 15px !important;
+    }
 }
