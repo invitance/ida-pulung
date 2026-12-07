@@ -3469,35 +3469,36 @@
             <div class="rsvpkit-feed-message">${esc(item.message || "")}</div>
           </div>
         </div>`;
-			}).join("");
+			}).join("") || "<p>Belum ada ucapan.</p>";
 
 			renderPager();
+		}
 
-			// ---------- Pagination Prev / Next ----------
-			function renderPager() {
-				const lastPage = Math.max(Math.ceil(total / PER_PAGE) - 1, 0);
+		// ---------- Pagination Prev / Next ----------
+		function renderPager() {
+			const lastPage = Math.max(Math.ceil(total / PER_PAGE) - 1, 0);
 
-				let controls = document.querySelector(".rsvpkit-feed-controls");
-				if (!controls) {
-					controls = document.createElement("div");
-					controls.className = "rsvpkit-feed-controls";
-					feed.after(controls);
-				}
+			let controls = document.querySelector(".rsvpkit-feed-controls");
+			if (!controls) {
+				controls = document.createElement("div");
+				controls.className = "rsvpkit-feed-controls";
+				feed.after(controls);
+			}
 
-				if (lastPage === 0) { controls.innerHTML = ""; return; }
+			if (lastPage === 0) { controls.innerHTML = ""; return; }
 
-				// nomor halaman: maksimal 5 tombol di sekitar halaman aktif
-				let start = Math.max(0, page - 2);
-				let end = Math.min(lastPage, start + 4);
-				start = Math.max(0, end - 4);
-				let nums = "";
-				for (let i = start; i <= end; i++) {
-					nums += `<button type="button" class="rsvpkit-page-number${i === page ? " active" : ""}"
+			// nomor halaman: maksimal 5 tombol di sekitar halaman aktif
+			let start = Math.max(0, page - 2);
+			let end = Math.min(lastPage, start + 4);
+			start = Math.max(0, end - 4);
+			let nums = "";
+			for (let i = start; i <= end; i++) {
+				nums += `<button type="button" class="rsvpkit-page-number${i === page ? " active" : ""}"
                   aria-label="Page ${i + 1}" data-page="${i}"
                   ${i === page ? 'aria-current="page"' : ""}>${i + 1}</button>`;
-				}
+			}
 
-				controls.innerHTML = `
+			controls.innerHTML = `
         <div class="rsvpkit-feed-pagination" style="display:flex; justify-content:center; align-items:center; gap:10px; width:100%; margin:20px auto;">
           <button type="button" class="rsvpkit-feed-prev" style="background:#5A0000; color:#fff; border:1px solid #5A0000; border-radius:6px; padding:8px 16px; cursor:pointer;" ${page === 0 ? "disabled" : ""}>&laquo; Prev</button>
 
@@ -3506,24 +3507,24 @@
           <button type="button" class="rsvpkit-feed-next" style="background:#5A0000; color:#fff; border:1px solid #5A0000; border-radius:6px; padding:8px 16px; cursor:pointer;" ${page >= lastPage ? "disabled" : ""}>Next &raquo;</button>
         </div>`;
 
-				controls.querySelector(".rsvpkit-feed-prev").onclick = () => { page--; loadFeed(); };
-				controls.querySelector(".rsvpkit-feed-next").onclick = () => { page++; loadFeed(); };
-				controls.querySelectorAll(".rsvpkit-page-number").forEach(btn => {
-					btn.onclick = () => { page = parseInt(btn.dataset.page, 10); loadFeed(); };
-				});
-			}
+			controls.querySelector(".rsvpkit-feed-prev").onclick = () => { page--; loadFeed(); };
+			controls.querySelector(".rsvpkit-feed-next").onclick = () => { page++; loadFeed(); };
+			controls.querySelectorAll(".rsvpkit-page-number").forEach(btn => {
+				btn.onclick = () => { page = parseInt(btn.dataset.page, 10); loadFeed(); };
+			});
+		}
 
-			loadFeed();
+		loadFeed();
 	</script>
 	<script>
-			document.addEventListener("DOMContentLoaded", () => {
-				const nama = new URLSearchParams(location.search).get("guest_name");
-				const el = document.querySelector("#guest_name h2");
-				if (nama && el) {
-					el.textContent = nama.replace(/-/g, " ").toLowerCase()
-						.replace(/(^|\s)\S/g, c => c.toUpperCase());
-				}
-			});
+		document.addEventListener("DOMContentLoaded", () => {
+			const nama = new URLSearchParams(location.search).get("guest_name");
+			const el = document.querySelector("#guest_name h2");
+			if (nama && el) {
+				el.textContent = nama.replace(/-/g, " ").toLowerCase()
+					.replace(/(^|\s)\S/g, c => c.toUpperCase());
+			}
+		});
 	</script>
 </body>
 
