@@ -1867,7 +1867,7 @@
 				}
 
 				// 2. Nama tamu dari URL, dirapikan: "bagus-adhie" -> "Bagus Adhie"
-				var nama = new URLSearchParams(location.search).get("guest_name");
+				var nama = new URLSearchParams(location.search).get("to");
 				var namaRapi = nama
 					? nama.replace(/-/g, " ").toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); })
 					: "";
@@ -1902,7 +1902,7 @@
 
 				// 4. Set alamat iframe SEKALI (relatif ke halaman ini, jalan di lokal & GitHub)
 				var url = new URL("./motion/index.html", window.location.href);
-				if (nama) url.searchParams.set("guest_name", nama);
+				if (nama) url.searchParams.set("to", nama);
 				iframe.src = url.href;
 			});
 		})();

@@ -3341,7 +3341,7 @@
 
 		// ---------- Isi otomatis nama dari URL (?guest_name=bagus-adhie) ----------
 		const nameCounter = form.querySelector(".rsvpkit-name-count");
-		const guestParam = new URLSearchParams(window.location.search).get("guest_name");
+		const guestParam = new URLSearchParams(window.location.search).get("to");
 		if (guestParam) {
 			const guestName = guestParam
 				.replace(/-/g, " ")
@@ -3469,7 +3469,7 @@
             <div class="rsvpkit-feed-message">${esc(item.message || "")}</div>
           </div>
         </div>`;
-			}).join("") || "<p>Belum ada ucapan.</p>";
+			}).join("");
 
 			renderPager();
 		}
@@ -3518,7 +3518,7 @@
 	</script>
 	<script>
 		document.addEventListener("DOMContentLoaded", () => {
-			const nama = new URLSearchParams(location.search).get("guest_name");
+			const nama = new URLSearchParams(location.search).get("to");
 			const el = document.querySelector("#guest_name h2");
 			if (nama && el) {
 				el.textContent = nama.replace(/-/g, " ").toLowerCase()
