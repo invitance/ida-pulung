@@ -5,6 +5,15 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Wedding Invitation Ida &amp; Pulung</title>
+	<script>
+  var isPhone =
+    window.matchMedia("(pointer: coarse)").matches &&
+    Math.min(screen.width, screen.height) <= 820;
+
+  if (isPhone) {
+    location.replace("./motion/index.html" + location.search);
+  }
+</script>
 	<style>
 		#wpadminbar #wp-admin-bar-wccp_free_top_button .ab-icon:before {
 			content: "\f160";
