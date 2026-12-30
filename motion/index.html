@@ -3376,6 +3376,22 @@
 		const fmtDate = iso =>
 			new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
 				.replace(",", " pukul");
+		
+		// ---------- Cek koneksi Supabase ----------
+		async function checkSupabaseConnection() {
+		  const { error } = await supabaseClient
+		    .from("comments")
+		    .select("id")
+		    .limit(1);
+		
+		  if (error) {
+		    console.error("Supabase error:", error.message);
+		    return false;
+		  }
+		
+		  console.log("Supabase berhasil terhubung.");
+		  return true;
+		}
 
 		// ---------- Tampilkan / sembunyikan jumlah tamu ----------
 		statusSel.addEventListener("change", () => {
